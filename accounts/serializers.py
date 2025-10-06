@@ -13,7 +13,7 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = User
-        fields = ('username', 'email', 'password', 'password2', 'first_name', 'last_name', 
+        fields = ('email',  'password', 'password2', 'first_name', 'last_name', 
                  'role', 'phone_number', 'project')
     
     def validate(self, attrs):
@@ -31,10 +31,12 @@ class UserSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = User
-        fields = ('id', 'username', 'email', 'first_name', 'last_name', 'role', 
+        fields = ('id',  'email', 'first_name', 'last_name', 'role', 
                  'phone_number', 'project', 'profile_picture', 'is_verified', 'profile')
         read_only_fields = ('id', 'is_verified')
 
 class ChangePasswordSerializer(serializers.Serializer):
     old_password = serializers.CharField(required=True)
     new_password = serializers.CharField(required=True, validators=[validate_password])
+
+
